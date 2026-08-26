@@ -19,12 +19,13 @@ body {
     font-family: var(--font-main);
     background: var(--bg-study);
     color: var(--text-primary);
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: background 1s ease;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 body.mode-break {
@@ -36,6 +37,7 @@ body.mode-break {
     width: 100%;
     max-width: 900px;
     padding: 20px;
+    min-width: 0;
 }
 
 .glass-panel {
@@ -48,18 +50,26 @@ body.mode-break {
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     text-align: center;
     position: relative;
+    overflow-x: hidden;
     overflow-y: auto;
     max-height: 90vh;
+    scrollbar-width: none;
+}
+
+.glass-panel::-webkit-scrollbar {
+    display: none;
 }
 
 main {
     display: flex;
     gap: 40px;
     align-items: flex-start;
+    min-width: 0;
 }
 
 .timer-section {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -90,8 +100,8 @@ h1 {
 /* Timer */
 .timer-container {
     position: relative;
-    width: 300px;
-    height: 300px;
+    width: min(300px, 100%);
+    aspect-ratio: 1;
     margin: 0 auto 30px;
     display: flex;
     justify-content: center;
@@ -100,8 +110,9 @@ h1 {
 
 .progress-ring {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     transform: rotate(-90deg);
 }
 
@@ -123,11 +134,21 @@ h1 {
 
 /* Controls */
 .controls {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
-    align-items: center;
+    width: 100%;
+    max-width: 300px;
     margin-bottom: 30px;
+}
+
+#btn-toggle,
+#btn-reset {
+    width: 100%;
+}
+
+.btn-icon {
+    justify-self: center;
 }
 
 button {
@@ -188,6 +209,7 @@ button {
 /* Todo Section */
 .todo-section {
     flex: 1;
+    min-width: 0;
     text-align: left;
     border-left: 1px solid var(--glass-border);
     padding-left: 40px;
@@ -209,6 +231,7 @@ button {
     display: flex;
     gap: 10px;
     margin-bottom: 15px;
+    min-width: 0;
 }
 
 #todo-input {
@@ -479,11 +502,23 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 768px) {
     .app-container {
         max-width: 480px;
+        padding: 10px;
+    }
+
+    .glass-panel {
+        padding: 24px 18px;
+        max-height: calc(100dvh - 20px);
+    }
+
+    .header-stats {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        letter-spacing: 1px;
     }
 
     main {
         flex-direction: column;
-        gap: 30px;
+        gap: 24px;
     }
 
     .todo-section {
@@ -492,6 +527,7 @@ input[type="range"]::-moz-range-thumb {
         border-top: 1px solid var(--glass-border);
         padding-top: 30px;
         min-height: auto;
+        width: 100%;
     }
 
     .todo-list {
